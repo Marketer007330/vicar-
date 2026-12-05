@@ -1,0 +1,80 @@
+[
+  {
+    "id": "dacia-logan",
+    "cat": "economique",
+    "nameFr": "Dacia Logan",
+    "nameAr": "داسيا لوغان",
+    "metaFr": "Essence • Manuelle • 5 places • Clim",
+    "metaAr": "إيسونس • مانيويل • 5 مقاعد • مكيف",
+    "pricePerDay": 260,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  },
+  {
+    "id": "hyundai-i10",
+    "cat": "economique",
+    "nameFr": "Hyundai i10",
+    "nameAr": "هيونداي i10",
+    "metaFr": "Essence • Automatique • 4 places • Clim",
+    "metaAr": "إيسونس • أوتوماتيك • 4 مقاعد • مكيف",
+    "pricePerDay": 280,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  },
+  {
+    "id": "renault-clio-5",
+    "cat": "economique",
+    "nameFr": "Renault Clio 5",
+    "nameAr": "رونو كليو 5",
+    "metaFr": "Diesel • Manuelle • 5 places • Clim",
+    "metaAr": "ديزل • مانيويل • 5 مقاعد • مكيف",
+    "pricePerDay": 320,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  },
+  {
+    "id": "dacia-duster",
+    "cat": "suv",
+    "nameFr": "Dacia Duster",
+    "nameAr": "داسيا داستر",
+    "metaFr": "Diesel • Manuelle • 5 places • SUV",
+    "metaAr": "ديزل • مانيويل • 5 مقاعد • SUV",
+    "pricePerDay": 420,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  },
+  {
+    "id": "hyundai-tucson",
+    "cat": "suv",
+    "nameFr": "Hyundai Tucson",
+    "nameAr": "هيونداي توسان",
+    "metaFr": "Diesel • Automatique • 5 places • SUV",
+    "metaAr": "ديزل • أوتوماتيك • 5 مقاعد • SUV",
+    "pricePerDay": 580,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  },
+  {
+    "id": "dacia-lodgy",
+    "cat": "suv",
+    "nameFr": "Dacia Lodgy",
+    "nameAr": "داسيا لودجي",
+    "metaFr": "Diesel • Manuelle • 7 places • Familiale",
+    "metaAr": "ديزل • مانيويل • 7 مقاعد • عائلية",
+    "pricePerDay": 390,
+    "weeklyPrice": null,
+    "monthlyPrice": null,
+    "unavailable": false,
+    "image": ""
+  }
+]

@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VICAR — Location de Voitures | كراء السيارات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: {
+              DEFAULT: '#8B1E24',
+              dark: '#6E161B',
+              bright: '#A3222A',
+              soft: '#FDF2F3'
+            },
+            charcoal: {
+              DEFAULT: '#141416',
+              hover: '#26272B',
+              muted: '#52565E'
+            },
+            chrome: {
+              DEFAULT: '#C8CDD3',
+              light: '#E5E7EB',
+              surface: '#F8F9FB'
+            }
+          },
+          boxShadow: {
+            'card': '0 6px 24px -6px rgba(20, 20, 22, 0.06), 0 2px 6px -1px rgba(20, 20, 22, 0.04)',
+            'card-hover': '0 16px 34px -8px rgba(20, 20, 22, 0.11), 0 4px 10px -2px rgba(139, 30, 36, 0.08)',
+            'booking': '0 14px 36px -10px rgba(20, 20, 22, 0.09), 0 0 0 1px rgba(200, 205, 211, 0.65)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-fr: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-fr);
+      background-color: #FFFFFF;
+      color: #141416;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-ar);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chrome-pill {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F8 100%);
+      border: 1px solid #D5DAE0;
+    }
+
+    .bordeaux-gradient {
+      background: linear-gradient(135deg, #A3222A 0%, #8B1E24 55%, #5F1116 100%);
+    }
+
+    .charcoal-btn {
+      background: linear-gradient(180deg, #1E1F23 0%, #141416 100%);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .charcoal-btn:hover {
+      background: linear-gradient(180deg, #2D2F35 0%, #1B1C20 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -4px rgba(20, 20, 22, 0.28);
+    }
+
+    .charcoal-btn:active {
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-white text-charcoal antialiased selection:bg-bordeaux selection:text-white">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-chrome-light">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none">
+        <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full p-[2px] bg-gradient-to-tr from-chrome via-white to-bordeaux shadow-sm group-hover:scale-105 transition-transform duration-200">
+          <div class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center relative border border-chrome-light">
+            <img
+              id="vicarLogoImg"
+              src="1000158914.jpg"
+              alt="VICAR Logo"
+              class="w-full h-full object-cover scale-110"
+              onerror="this.style.display='none'; document.getElementById('vicarFallbackSvg').classList.remove('hidden');"
+            />
+            <svg id="vicarFallbackSvg" class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="58" fill="#FFFFFF" stroke="#C8CDD3" stroke-width="2" />
+              <path d="M18 54C24 29 45 16 74 18C88 19 99 25 105 33" stroke="#8B1E24" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M16 74C25 94 48 104 75 101C88 99 98 94 104 87" stroke="#8B1E24" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M23 55L30 49H49L62 38H83L95 47L103 48L101 55H91C90 48 84 44 78 44C72 44 67 48 66 55H45C44 48 39 44 33 44C28 44 24 48 23 55Z" fill="#9E2229" />
+              <path d="M52 48L63 40H80L89 48H52Z" fill="#FFFFFF" />
+              <rect x="14" y="58" width="92" height="2.4" rx="1.2" fill="#8B1E24" />
+              <text x="60" y="72" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14.5" letter-spacing="2.2">VICAR</text>
+              <text x="60" y="81.5" text-anchor="middle" fill="#8B1E24" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.45">ROULE MOINS CHER AVEC VICAR</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-wider text-lg text-charcoal">VICAR</span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-bordeaux"></span>
+          </div>
+          <p class="text-[11px] font-semibold text-charcoal-muted tracking-wide">
+            ROULE MOINS CHER AVEC VICAR
+          </p>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-charcoal-muted">
+        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-bordeaux transition-colors py-1">Flotte</a>
+        <a href="#offers" data-i18n="nav_offers" class="hover:text-bordeaux transition-colors py-1">Offres</a>
+        <a href="#conditions" data-i18n="nav_conditions" class="hover:text-bordeaux transition-colors py-1">Conditions</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-bordeaux transition-colors py-1">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Language + Private Space + WhatsApp -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="inline-flex items-center rounded-full bg-chrome-surface p-0.5 sm:p-1 border border-chrome-light" role="group" aria-label="Language switcher">
+          <button
+            id="btnLangFr"
+            type="button"
+            onclick="setLanguage('fr')"
+            class="px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all bg-charcoal text-white shadow-xs cursor-pointer"
+          >
+            FR
+          </button>
+          <button
+            id="btnLangAr"
+            type="button"
+            onclick="setLanguage('ar')"
+            class="px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all text-charcoal-muted hover:text-charcoal cursor-pointer"
+          >
+            العربية
+          </button>
+        </div>
+
+        <button
+          id="btnClientPortal"
+          type="button"
+          onclick="openPortalModal()"
+          class="inline-flex items-center gap-1.5 rounded-full border border-chrome-light bg-chrome-surface hover:border-charcoal text-charcoal text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-2 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-bordeaux shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span data-i18n="portal_btn" class="hidden xs:inline sm:inline">Espace Privé</span>
+        </button>
+
+        <a
+          id="headerWhatsappBtn"
+          href="https://wa.me/212663042153?text=Bonjour%20VICAR%2C%20je%20souhaite%20louer%20une%20voiture%20%C3%A0%20A%C3%AFt%20Melloul."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-bordeaux hover:bg-bordeaux-bright text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 shadow-sm transition-all"
+        >
+          <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.75.453 3.469 1.328 4.984L2 22l5.188-1.359c1.469.797 3.109 1.219 4.844 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.344-5.141-4.547-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406.016.594.016c.188 0 .453-.078.703.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.141.078.781-.172 1.484z"/>
+          </svg>
+          <span data-i18n="whatsapp_btn">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+
+    <!-- Hero + Booking Calculator -->
+    <section aria-label="Quick Booking" class="mb-8">
+      <div class="mb-4">
+        <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-charcoal">
+          Location de voitures simple &amp; économique
+        </h1>
+        <p id="heroSubtitle" class="text-sm text-charcoal-muted mt-0.5">
+          Tarifs transparents en DH • Calcul automatique du séjour • Réservation rapide
+        </p>
+      </div>
+
+      <form id="bookingBarForm" onsubmit="handleSearchSubmit(event)" class="bg-white rounded-2xl p-4 sm:p-5 shadow-booking border border-chrome-light">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+          <div class="lg:col-span-4">
+            <label for="pickupLocation" data-i18n="lbl_location" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5">
+              Lieu de prise en charge
+            </label>
+            <div class="relative">
+              <select
+                id="pickupLocation"
+                onchange="syncDatesAndRecalculate()"
+                class="w-full appearance-none rounded-xl bg-chrome-surface hover:bg-white focus:bg-white border border-chrome-light focus:border-bordeaux px-3.5 py-3 text-sm font-semibold text-charcoal focus:outline-none transition-colors"
+              >
+                <option value="aéroport" data-i18n="loc_airport">Aéroport</option>
+                <option value="centre-ville" data-i18n="loc_city">Centre-ville</option>
+                <option value="livraison" data-i18n="loc_delivery">Livraison</option>
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 end-3 flex items-center text-charcoal-muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="startDate" data-i18n="lbl_start_date" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5">
+              Date de début
+            </label>
+            <input
+              type="date"
+              id="startDate"
+              onchange="syncDatesAndRecalculate()"
+              required
+              class="w-full rounded-xl bg-chrome-surface hover:bg-white focus:bg-white border border-chrome-light focus:border-bordeaux px-3.5 py-2.5 text-sm font-semibold text-charcoal tabular-nums focus:outline-none transition-colors"
+            />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="endDate" data-i18n="lbl_end_date" class="block text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1.5">
+              Date de retour
+            </label>
+            <input
+              type="date"
+              id="endDate"
+              onchange="syncDatesAndRecalculate()"
+              required
+              class="w-full rounded-xl bg-chrome-surface hover:bg-white focus:bg-white border border-chrome-light focus:border-bordeaux px-3.5 py-2.5 text-sm font-semibold text-charcoal tabular-nums focus:outline-none transition-colors"
+            />
+          </div>
+
+          <div class="lg:col-span-2">
+            <button
+              type="submit"
+              class="w-full charcoal-btn text-white font-bold text-sm rounded-xl py-3 px-4 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-chrome" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+              </svg>
+              <span data-i18n="btn_search">Rechercher</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="searchFeedback" class="mt-3 pt-3 border-t border-chrome-light/80 flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-muted">
+          <span id="searchFeedbackText">Estimation mise à jour automatiquement pour <strong class="text-charcoal tabular-nums">3 jours</strong>.</span>
+          <span class="font-semibold text-charcoal" data-i18n="promo_note">Tarifs 7j et mois personnalisables</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== OFFERS SLIDER ==================== -->
+    <section id="offers" aria-label="Offres spéciales" class="mb-10">
+      <div class="flex items-center justify-between mb-3">
+        <h2 data-i18n="offers_title" class="text-sm font-extrabold uppercase tracking-wider text-charcoal-muted">
+          Offres rapides
+        </h2>
+        <div class="hidden sm:flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="scrollOffers(-1)"
+            aria-label="Previous offer"
+            class="w-8 h-8 rounded-full border border-chrome-light bg-white hover:bg-chrome-surface flex items-center justify-center text-charcoal transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="scrollOffers(1)"
+            aria-label="Next offer"
+            class="w-8 h-8 rounded-full border border-chrome-light bg-white hover:bg-chrome-surface flex items-center justify-center text-charcoal transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="offersTrack" class="flex gap-4 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory">
+        <div class="snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border border-chrome-light bg-chrome-surface p-4 flex items-center gap-3.5 hover:border-bordeaux/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bordeaux-gradient text-white flex items-center justify-center shrink-0 font-extrabold text-xs shadow-xs">
+            7J / 1M
+          </div>
+          <div class="min-w-0">
+            <p data-i18n="offer_1_title" class="text-sm font-bold text-charcoal truncate">Formules 7 jours &amp; mois</p>
+            <p data-i18n="offer_1_desc" class="text-xs text-charcoal-muted truncate">Tarifs définis par le propriétaire</p>
+          </div>
+        </div>
+
+        <div class="snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border border-chrome-light bg-chrome-surface p-4 flex items-center gap-3.5 hover:border-bordeaux/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-charcoal text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p data-i18n="offer_2_title" class="text-sm font-bold text-charcoal truncate">Livraison aéroport offerte</p>
+            <p data-i18n="offer_2_desc" class="text-xs text-charcoal-muted truncate">Accueil direct à l'arrivée</p>
+          </div>
+        </div>
+
+        <div class="snap-start shrink-0 w-[280px] sm:w-[320px] rounded-2xl border border-chrome-light bg-chrome-surface p-4 flex items-center gap-3.5 hover:border-bordeaux/40 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-white border border-chrome text-bordeaux flex items-center justify-center shrink-0 font-extrabold text-xs shadow-2xs">
+            W-END
+          </div>
+          <div class="min-w-0">
+            <p data-i18n="offer_3_title" class="text-sm font-bold text-charcoal truncate">Offre week-end express</p>
+            <p data-i18n="offer_3_desc" class="text-xs text-charcoal-muted truncate">Tarifs malins dès 2 jours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLEET CATEGORIES & CARS ==================== -->
+    <section id="fleet" aria-label="Flotte de véhicules" class="mb-14">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 data-i18n="fleet_title" class="text-xl sm:text-2xl font-extrabold text-charcoal">Notre flotte</h2>
+        </div>
+
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+          <button
+            type="button"
+            data-cat="all"
+            onclick="selectCategory('all')"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-charcoal text-white shadow-xs cursor-pointer"
+            data-i18n="cat_all"
+          >
+            Tous
+          </button>
+          <button
+            type="button"
+            data-cat="economique"
+            onclick="selectCategory('economique')"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all chrome-pill text-charcoal hover:border-bordeaux/50 cursor-pointer"
+            data-i18n="cat_eco"
+          >
+            Économique &amp; Citadines
+          </button>
+          <button
+            type="button"
+            data-cat="suv"
+            onclick="selectCategory('suv')"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all chrome-pill text-charcoal hover:border-bordeaux/50 cursor-pointer"
+            data-i18n="cat_suv"
+          >
+            SUV &amp; Familiales
+          </button>
+        </div>
+      </div>
+
+      <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically via renderFleet() -->
+      </div>
+    </section>
+
+    <!-- ==================== CONDITIONS & LOCATION INFO ==================== -->
+    <section id="conditions" aria-label="Informations et conditions" class="mb-10">
+      <div class="rounded-2xl border border-chrome-light bg-chrome-surface p-5 sm:p-6">
+        <h2 data-i18n="info_section_title" class="text-lg sm:text-xl font-extrabold text-charcoal mb-4">
+          Informations &amp; Conditions
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-xl bg-white p-4 border border-chrome-light">
+            <p data-i18n="info_loc_label" class="text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1">
+              Localisation
+            </p>
+            <p id="infoLocationValue" class="font-extrabold text-charcoal text-base">Aït Melloul</p>
+          </div>
+          <div class="rounded-xl bg-white p-4 border border-chrome-light">
+            <p data-i18n="info_docs_label" class="text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1">
+              Documents requis
+            </p>
+            <p data-i18n="info_docs_val" class="font-semibold text-charcoal">
+              CIN ou Passeport valide + Permis de conduire
+            </p>
+          </div>
+          <div class="rounded-xl bg-white p-4 border border-chrome-light">
+            <p data-i18n="info_pricing_label" class="text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-1">
+              Tarification
+            </p>
+            <p data-i18n="info_pricing_val" class="font-semibold text-charcoal">
+              Calcul automatique par jour • Tarifs 7j / mois optionnels
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER / CONTACT ==================== -->
+  <footer id="contact" class="border-t border-chrome-light bg-chrome-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-charcoal-muted">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span class="font-extrabold text-charcoal">VICAR</span>
+        <span class="inline-flex items-center gap-1.5 font-bold text-charcoal">
+          <svg class="w-4 h-4 text-bordeaux shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span id="footerLocationText">Aït Melloul</span>
+        </span>
+        <a
+          href="https://wa.me/212663042153"
+          target="_blank"
+          rel="noopener noreferrer"
+          dir="ltr"
+          class="inline-flex items-center gap-1.5 font-bold text-bordeaux hover:underline tabular-nums"
+        >
+          <span>WhatsApp: +212 663042153</span>
+        </a>
+      </div>
+      <p id="footerCopy" class="text-xs text-charcoal-muted">
+        ROULE MOINS CHER AVEC VICAR — Aït Melloul
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="modal-animate w-full max-w-lg rounded-2xl bg-white border border-chrome-light shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-chrome-light flex items-center justify-between">
+        <div>
+          <h3 id="bookingModalTitle" class="text-lg font-extrabold text-charcoal">Confirmer la réservation</h3>
+          <p id="bookingModalCarName" class="text-xs font-semibold text-bordeaux"></p>
+        </div>
+        <button type="button" onclick="closeBookingModal()" class="w-8 h-8 rounded-full hover:bg-chrome-surface flex items-center justify-center text-charcoal-muted cursor-pointer" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <form id="bookingConfirmForm" onsubmit="handleBookingConfirm(event)" class="p-5 space-y-4">
+        <div class="rounded-xl bg-chrome-surface p-3.5 border border-chrome-light text-xs space-y-1.5 tabular-nums">
+          <div class="flex justify-between">
+            <span data-i18n="lbl_location" class="text-charcoal-muted">Lieu de prise en charge</span>
+            <strong id="summaryLocation" class="text-charcoal"></strong>
+          </div>
+          <div class="flex justify-between">
+            <span data-i18n="lbl_duration" class="text-charcoal-muted">Durée</span>
+            <strong id="summaryDays" class="text-charcoal"></strong>
+          </div>
+          <div class="flex justify-between">
+            <span data-i18n="lbl_tariff_mode" class="text-charcoal-muted">Mode de calcul</span>
+            <strong id="summaryTariffMode" class="text-charcoal"></strong>
+          </div>
+          <div class="pt-2 border-t border-chrome-light flex justify-between text-sm">
+            <span data-i18n="lbl_total" class="font-bold text-charcoal">Total estimé</span>
+            <strong id="summaryTotal" class="font-extrabold text-bordeaux text-base"></strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="clientName" data-i18n="lbl_full_name" class="block text-xs font-bold text-charcoal-muted mb-1">Nom complet</label>
+            <input id="clientName" type="text" required class="w-full rounded-xl bg-chrome-surface border border-chrome-light focus:border-bordeaux px-3 py-2.5 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label for="clientPhone" data-i18n="lbl_phone" class="block text-xs font-bold text-charcoal-muted mb-1">Téléphone</label>
+            <input id="clientPhone" type="tel" required class="w-full rounded-xl bg-chrome-surface border border-chrome-light focus:border-bordeaux px-3 py-2.5 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="bookingSuccessMsg" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold p-3 space-y-2">
+          <p id="bookingSuccessText"></p>
+          <a id="bookingWhatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-block underline text-bordeaux"></a>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button type="button" onclick="closeBookingModal()" data-i18n="btn_cancel" class="px-4 py-2.5 rounded-xl border border-chrome-light text-xs font-bold text-charcoal hover:bg-chrome-surface cursor-pointer">
+            Annuler
+          </button>
+          <button type="submit" data-i18n="btn_confirm" class="charcoal-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
+            Valider la demande
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER CONTROL PANEL MODAL ==================== -->
+  <div id="portalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-charcoal/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div id="portalCard" class="modal-animate w-full max-w-md rounded-2xl bg-white border border-chrome-light shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-chrome-light flex items-center justify-between shrink-0">
+        <h3 data-i18n="portal_title" class="text-base sm:text-lg font-extrabold text-charcoal">
+          Espace Privé
+        </h3>
+        <button type="button" onclick="closePortalModal()" class="w-8 h-8 rounded-full hover:bg-chrome-surface flex items-center justify-center text-charcoal-muted cursor-pointer" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Single Password Box Only -->
+        <form id="portalLoginForm" onsubmit="handlePortalLogin(event)" class="space-y-4">
+          <div>
+            <label for="portalPassword" data-i18n="lbl_password" class="block text-xs font-bold text-charcoal-muted mb-1.5">
+              Mot de passe
+            </label>
+            <input
+              id="portalPassword"
+              type="password"
+              required
+              autocomplete="current-password"
+              data-i18n-placeholder="ph_password"
+              placeholder="Entrez le mot de passe"
+              class="w-full rounded-xl bg-chrome-surface border border-chrome-light focus:border-bordeaux px-3.5 py-2.5 text-sm focus:outline-none"
+            />
+          </div>
+          <p id="portalErrorMsg" class="hidden text-xs font-bold text-bordeaux"></p>
+          <button type="submit" data-i18n="btn_login" class="w-full charcoal-btn text-white font-bold text-sm rounded-xl py-2.5 px-4 cursor-pointer">
+            Se connecter
+          </button>
+        </form>
+
+        <!-- Full Owner Control Panel -->
+        <div id="portalDashboardView" class="hidden space-y-6">
+          <div class="rounded-xl bg-chrome-surface p-3.5 border border-chrome-light flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-extrabold text-charcoal" data-i18n="portal_active_session">Session active — Aït Melloul</p>
+              <p id="portalBookingsCount" class="text-charcoal-muted mt-0.5 tabular-nums"></p>
+            </div>
+            <button type="button" onclick="handlePortalLogout()" data-i18n="btn_logout" class="px-3 py-1.5 rounded-lg border border-chrome-light bg-white text-xs font-bold text-charcoal hover:bg-chrome-surface cursor-pointer">
+              Déconnexion
+            </button>
+          </div>
+
+          <p id="globalSyncBanner" class="text-[11px] font-bold text-charcoal-muted"></p>
+
+          <!-- 1. Manage Existing Cars -->
+          <div class="space-y-3">
+            <h4 data-i18n="owner_fleet_mgmt" class="text-sm font-extrabold text-charcoal">
+              Gestion des voitures, prix et photos
+            </h4>
+            <div id="ownerFleetList" class="space-y-3"></div>
+          </div>
+
+          <!-- 2. Add New Car -->
+          <form id="addCarForm" onsubmit="handleAddCar(event)" class="rounded-xl bg-chrome-surface p-4 border border-chrome-light space-y-3">
+            <h5 data-i18n="owner_add_car" class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+              Ajouter une voiture
+            </h5>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="newCarNameFr" type="text" required data-i18n-placeholder="ph_car_name_fr" placeholder="Nom (FR) ex: Peugeot 208" class="rounded-xl bg-white border border-chrome-light px-3 py-2 text-xs focus:border-bordeaux focus:outline-none" />
+              <input id="newCarNameAr" type="text" required data-i18n-placeholder="ph_car_name_ar" placeholder="الاسم (AR) مثال: بيجو 208" class="rounded-xl bg-white border border-chrome-light px-3 py-2 text-xs focus:border-bordeaux focus:outline-none" />
+              <select id="newCarCat" class="rounded-xl bg-white border border-chrome-light px-3 py-2 text-xs font-semibold focus:border-bordeaux focus:outline-none">
+                <option value="economique" data-i18n="cat_eco">Économique &amp; Citadines</option>
+                <option value="suv" data-i18n="cat_suv">SUV &amp; Familiales</option>
+              </select>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="stepPriceInput('newCarPrice', -10)" class="px-2.5 py-2 rounded-lg border border-chrome-light bg-white hover:bg-chrome-surface text-xs font-extrabold cursor-pointer">-10</button>
+                  <input id="newCarPrice" type="number" min="1" value="250" required data-i18n-placeholder="ph_car_price" placeholder="Prix / jour (DH)" class="w-full rounded-xl bg-white border border-chrome-light px-3 py-2 text-xs font-bold tabular-nums focus:border-bordeaux focus:outline-none" />
+                  <button type="button" onclick="stepPriceInput('newCarPrice', 10)" class="px-2.5 py-2 rounded-lg border border-chrome-light bg-white hover:bg-chrome-surface text-xs font-extrabold cursor-pointer">+10</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional 7-Day & Monthly Prices -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-white p-3 border border-chrome-light">
+              <div>
+                <label for="newCarWeeklyPrice" data-i18n="lbl_opt_7d" class="block text-[11px] font-bold text-charcoal-muted mb-1">ثمن 7 أيام (اختياري)</label>
+                <input id="newCarWeeklyPrice" type="number" min="1" data-i18n-placeholder="ph_opt_price" placeholder="اتركه فارغاً لليومي" class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs tabular-nums focus:border-bordeaux focus:outline-none" />
+              </div>
+              <div>
+                <label for="newCarMonthlyPrice" data-i18n="lbl_opt_month" class="block text-[11px] font-bold text-charcoal-muted mb-1">ثمن الشهر (اختياري)</label>
+                <input id="newCarMonthlyPrice" type="number" min="1" data-i18n-placeholder="ph_opt_price" placeholder="اتركه فارغاً لليومي" class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs tabular-nums focus:border-bordeaux focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Quick Choice Bars (Gearbox & Fuel) + Editable Text -->
+            <div class="space-y-2 rounded-xl bg-white p-3 border border-chrome-light">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span data-i18n="lbl_quick_gear" class="text-[11px] font-bold text-charcoal-muted">الناقل / Boîte:</span>
+                <button type="button" onclick="applySpecBar('new', 'auto')" class="px-2.5 py-1 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer" data-i18n="opt_auto">أوتوماتيك / Automatique</button>
+                <button type="button" onclick="applySpecBar('new', 'manual')" class="px-2.5 py-1 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer" data-i18n="opt_manual">مانيويل / Manuelle</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span data-i18n="lbl_quick_fuel" class="text-[11px] font-bold text-charcoal-muted">الوقود / Carburant:</span>
+                <button type="button" onclick="applySpecBar('new', 'diesel')" class="px-2.5 py-1 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer" data-i18n="opt_diesel">ديزل / Diesel</button>
+                <button type="button" onclick="applySpecBar('new', 'essence')" class="px-2.5 py-1 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer" data-i18n="opt_essence">إيسونس / Essence</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <input id="newCarMetaFr" type="text" data-i18n-placeholder="ph_car_meta_fr" placeholder="Infos (FR) ex: Automatique • Essence" class="rounded-xl bg-chrome-surface border border-chrome-light px-3 py-2 text-xs focus:border-bordeaux focus:outline-none" />
+                <input id="newCarMetaAr" type="text" data-i18n-placeholder="ph_car_meta_ar" placeholder="معلومات (AR) مثال: أوتوماتيك • إيسونس" class="rounded-xl bg-chrome-surface border border-chrome-light px-3 py-2 text-xs focus:border-bordeaux focus:outline-none" />
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span data-i18n="lbl_availability" class="text-[11px] font-bold text-charcoal-muted">حالة السيارة:</span>
+                <input type="hidden" id="newCarUnavailable" value="0" />
+                <button type="button" id="newAvailBtn" onclick="setNewCarUnavailable(false)" class="px-2.5 py-1 rounded-full border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer" data-i18n="opt_available">متاحة</button>
+                <button type="button" id="newUnavailBtn" onclick="setNewCarUnavailable(true)" class="px-2.5 py-1 rounded-full border border-chrome-light bg-white text-charcoal-muted text-[11px] font-bold cursor-pointer" data-i18n="opt_unavailable">غير متاحة</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+              <input id="newCarImageUrl" type="text" data-i18n-placeholder="ph_car_img_url" placeholder="Lien photo (URL)" class="rounded-xl bg-white border border-chrome-light px-3 py-2 text-xs focus:border-bordeaux focus:outline-none" />
+              <input id="newCarImageFile" type="file" accept="image/*" class="text-xs text-charcoal-muted" />
+            </div>
+            <button type="submit" data-i18n="btn_add_car" class="charcoal-btn w-full py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
+              Ajouter la voiture
+            </button>
+          </form>
+
+          <!-- 3. Change Password Option Inside Control Panel -->
+          <form onsubmit="handlePasswordChange(event)" class="rounded-xl bg-chrome-surface p-4 border border-chrome-light space-y-2.5">
+            <label for="newPortalPassword" data-i18n="lbl_new_password" class="block text-xs font-bold text-charcoal">
+              Changer le mot de passe
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="newPortalPassword"
+                type="password"
+                minlength="1"
+                required
+                autocomplete="new-password"
+                data-i18n-placeholder="ph_new_password"
+                placeholder="Nouveau mot de passe"
+                class="flex-1 rounded-xl bg-white border border-chrome-light focus:border-bordeaux px-3 py-2 text-xs focus:outline-none"
+              />
+              <button type="submit" data-i18n="btn_update_pw" class="px-3.5 py-2 rounded-xl bg-bordeaux hover:bg-bordeaux-bright text-white text-xs font-bold cursor-pointer">
+                Mettre à jour
+              </button>
+            </div>
+            <p id="pwUpdatedMsg" class="hidden text-xs font-bold text-emerald-700"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const WHATSAPP_PHONE = '212663042153';
+    const WHATSAPP_DISPLAY = '+212 663042153';
+    const INITIAL_PASSCODE = 'vicar123';
+    const STORAGE_FLEET_KEY = 'vicar_owner_fleet_v2';
+    const STORAGE_PW_KEY = 'vicar_portal_pw';
+
+    // إعدادات الحفظ العام المشترك لكل الزوار (المالك يضع Token الخاص به هنا فقط)
+    const GITHUB_OWNER = 'Marketer007330';
+    const GITHUB_REPO = 'vicar';
+    const GITHUB_BRANCH = 'main';
+    const FLEET_JSON_PATH = 'fleet-data.json';
+    const GITHUB_TOKEN = ''; // ضع هنا رمز الوصول الخاص بمستودع vicar لتفعيل النشر التلقائي للجميع
+
+    const DEFAULT_FLEET = [
+      {
+        id: 'dacia-logan',
+        cat: 'economique',
+        nameFr: 'Dacia Logan',
+        nameAr: 'داسيا لوغان',
+        metaFr: 'Essence • Manuelle • 5 places • Clim',
+        metaAr: 'إيسونس • مانيويل • 5 مقاعد • مكيف',
+        pricePerDay: 260,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        unavailable: false,
+        image: ''
+      },
+      {
+        id: 'hyundai-i10',
+        cat: 'economique',
+        nameFr: 'Hyundai i10',
+        nameAr: 'هيونداي i10',
+        metaFr: 'Essence • Automatique • 4 places • Clim',
+        metaAr: 'إيسونس • أوتوماتيك • 4 مقاعد • مكيف',
+        pricePerDay: 280,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        image: ''
+      },
+      {
+        id: 'renault-clio-5',
+        cat: 'economique',
+        nameFr: 'Renault Clio 5',
+        nameAr: 'رونو كليو 5',
+        metaFr: 'Diesel • Manuelle • 5 places • Clim',
+        metaAr: 'ديزل • مانيويل • 5 مقاعد • مكيف',
+        pricePerDay: 320,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        image: ''
+      },
+      {
+        id: 'dacia-duster',
+        cat: 'suv',
+        nameFr: 'Dacia Duster',
+        nameAr: 'داسيا داستر',
+        metaFr: 'Diesel • Manuelle • 5 places • SUV',
+        metaAr: 'ديزل • مانيويل • 5 مقاعد • SUV',
+        pricePerDay: 420,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        image: ''
+      },
+      {
+        id: 'hyundai-tucson',
+        cat: 'suv',
+        nameFr: 'Hyundai Tucson',
+        nameAr: 'هيونداي توسان',
+        metaFr: 'Diesel • Automatique • 5 places • SUV',
+        metaAr: 'ديزل • أوتوماتيك • 5 مقاعد • SUV',
+        pricePerDay: 580,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        image: ''
+      },
+      {
+        id: 'dacia-lodgy',
+        cat: 'suv',
+        nameFr: 'Dacia Lodgy',
+        nameAr: 'داسيا لودجي',
+        metaFr: 'Diesel • Manuelle • 7 places • Familiale',
+        metaAr: 'ديزل • مانيويل • 7 مقاعد • عائلية',
+        pricePerDay: 390,
+        weeklyPrice: null,
+        monthlyPrice: null,
+        image: ''
+      }
+    ];
+
+    const I18N = {
+      fr: {
+        nav_fleet: 'Flotte',
+        nav_offers: 'Offres',
+        nav_conditions: 'Conditions',
+        nav_contact: 'Contact',
+        portal_btn: 'Espace Privé',
+        whatsapp_btn: 'WhatsApp',
+        hero_title: 'Location de voitures simple & économique',
+        hero_subtitle: 'Tarifs transparents en DH • Calcul automatique du séjour • Réservation rapide',
+        lbl_location: 'Lieu de prise en charge',
+        loc_airport: 'Aéroport',
+        loc_city: 'Centre-ville',
+        loc_delivery: 'Livraison',
+        lbl_start_date: 'Date de début',
+        lbl_end_date: 'Date de retour',
+        btn_search: 'Rechercher',
+        promo_note: 'Tarifs 7j et mois personnalisables',
+        offers_title: 'Offres rapides',
+        offer_1_title: 'Formules 7 jours & mois',
+        offer_1_desc: 'Tarifs définis par le propriétaire',
+        offer_2_title: 'Livraison aéroport offerte',
+        offer_2_desc: "Accueil direct à l'arrivée",
+        offer_3_title: 'Offre week-end express',
+        offer_3_desc: 'Tarifs malins dès 2 jours',
+        fleet_title: 'Notre flotte',
+        cat_all: 'Tous',
+        cat_eco: 'Économique & Citadines',
+        cat_suv: 'SUV & Familiales',
+        per_day: '/ jour',
+        badge_week: 'Semaine',
+        badge_month: 'Mois',
+        badge_unavailable: 'Indisponible',
+        lbl_availability: 'Disponibilité:',
+        opt_available: 'Disponible',
+        opt_unavailable: 'Indisponible',
+        btn_book: 'Réserver',
+        info_section_title: 'Informations & Conditions',
+        info_loc_label: 'Localisation',
+        info_loc_val: 'Aït Melloul',
+        info_docs_label: 'Documents requis',
+        info_docs_val: 'CIN ou Passeport valide + Permis de conduire',
+        info_pricing_label: 'Tarification',
+        info_pricing_val: 'Calcul automatique par jour • Tarifs 7j / mois optionnels',
+        days_label: 'jours',
+        day_label: 'jour',
+        feedback_prefix: 'Estimation mise à jour automatiquement pour',
+        mode_daily: 'Tarif journalier',
+        mode_weekly: 'Tarif semaine personnalisé',
+        mode_monthly: 'Tarif mois personnalisé',
+        portal_title: 'Espace Privé',
+        lbl_password: 'Mot de passe',
+        ph_password: 'Entrez le mot de passe',
+        btn_login: 'Se connecter',
+        wrong_password: 'Mot de passe incorrect.',
+        portal_active_session: 'Session active — Aït Melloul',
+        owner_fleet_mgmt: 'Gestion des voitures, prix et photos',
+        owner_add_car: 'Ajouter une voiture',
+        ph_car_name_fr: 'Nom (FR) ex: Peugeot 208',
+        ph_car_name_ar: 'الاسم (AR) مثال: بيجو 208',
+        ph_car_price: 'Prix / jour (DH)',
+        lbl_opt_7d: 'Prix semaine (optionnel)',
+        lbl_opt_month: 'Prix mois (optionnel)',
+        ph_opt_price: 'Vide = non affiché',
+        lbl_quick_gear: 'Boîte:',
+        lbl_quick_fuel: 'Carburant:',
+        opt_auto: 'Automatique',
+        opt_manual: 'Manuelle',
+        opt_diesel: 'Diesel',
+        opt_essence: 'Essence',
+        ph_car_meta_fr: 'Infos (FR) ex: Automatique • Essence',
+        ph_car_meta_ar: 'معلومات (AR) مثال: أوتوماتيك • إيسونس',
+        ph_car_img_url: 'Lien photo (URL)',
+        btn_add_car: 'Ajouter la voiture',
+        btn_save_car: 'Enregistrer',
+        btn_delete_car: 'Supprimer',
+        lbl_price_day: 'Prix / jour (DH)',
+        lbl_photo_url: 'Photo (URL)',
+        lbl_upload_photo: 'Changer photo',
+        car_saved: 'Modifications enregistrées.',
+        sync_ready: 'Synchronisation globale active pour tous les visiteurs.',
+        sync_missing_token: 'Ajoutez GITHUB_TOKEN dans le code pour publier à tous les visiteurs.',
+        lbl_new_password: 'Changer le mot de passe',
+        ph_new_password: 'Nouveau mot de passe',
+        btn_update_pw: 'Mettre à jour',
+        pw_updated: 'Mot de passe mis à jour.',
+        btn_logout: 'Déconnexion',
+        lbl_duration: 'Durée',
+        lbl_tariff_mode: 'Mode de calcul',
+        lbl_total: 'Total estimé',
+        lbl_full_name: 'Nom complet',
+        lbl_phone: 'Téléphone',
+        btn_cancel: 'Annuler',
+        btn_confirm: 'Valider la demande',
+        booking_confirmed: 'Demande enregistrée pour Aït Melloul.',
+        send_on_whatsapp: `Envoyer sur WhatsApp (${WHATSAPP_DISPLAY})`,
+        header_wa_msg: 'Bonjour VICAR, je souhaite louer une voiture à Aït Melloul.'
+      },
+      ar: {
+        nav_fleet: 'الأسطول',
+        nav_offers: 'العروض',
+        nav_conditions: 'الشروط',
+        nav_contact: 'التواصل',
+        portal_btn: 'فضاء خاص',
+        whatsapp_btn: 'واتساب',
+        hero_title: 'كراء سيارات بسيط واقتصادي',
+        hero_subtitle: 'أسعار واضحة بالدرهم • حساب تلقائي لمدة الكراء • حجز سريع',
+        lbl_location: 'مكان الاستلام',
+        loc_airport: 'المطار',
+        loc_city: 'وسط المدينة',
+        loc_delivery: 'توصيل',
+        lbl_start_date: 'تاريخ البداية',
+        lbl_end_date: 'تاريخ الإرجاع',
+        btn_search: 'بحث',
+        promo_note: 'أثمنة أسبوع وشهر اختيارية حسب رغبة المالك',
+        offers_title: 'عروض سريعة',
+        offer_1_title: 'صيغ أسبوع وشهر',
+        offer_1_desc: 'أثمنة يحددها المالك حسب الرغبة',
+        offer_2_title: 'استقبال بالمطار',
+        offer_2_desc: 'تسهيل الاستلام عند الوصول',
+        offer_3_title: 'عرض نهاية الأسبوع',
+        offer_3_desc: 'أسعار مناسبة ابتداءً من يومين',
+        fleet_title: 'أسطول السيارات',
+        cat_all: 'الكل',
+        cat_eco: 'اقتصادية ومدينية',
+        cat_suv: 'SUV وعائلية',
+        per_day: '/ اليوم',
+        badge_week: 'أسبوع',
+        badge_month: 'شهر',
+        badge_unavailable: 'غير متاحة',
+        lbl_availability: 'حالة السيارة:',
+        opt_available: 'متاحة',
+        opt_unavailable: 'غير متاحة',
+        btn_book: 'احجز الآن',
+        info_section_title: 'المعلومات والشروط',
+        info_loc_label: 'الموقع الجغرافي',
+        info_loc_val: 'آيت ملول',
+        info_docs_label: 'الوثائق المطلوبة',
+        info_docs_val: 'بطاقة التعريف أو جواز سفر ساري + رخصة السياقة',
+        info_pricing_label: 'التسعير',
+        info_pricing_val: 'حساب تلقائي حسب الأيام • أثمنة أسبوع وشهر اختيارية',
+        days_label: 'أيام',
+        day_label: 'يوم',
+        feedback_prefix: 'تم تحديث التقدير تلقائياً لمدة',
+        mode_daily: 'الثمن اليومي',
+        mode_weekly: 'ثمن الأسبوع المحدد',
+        mode_monthly: 'ثمن الشهر المحدد',
+        portal_title: 'فضاء خاص',
+        lbl_password: 'كلمة المرور',
+        ph_password: 'أدخل كلمة المرور',
+        btn_login: 'دخول',
+        wrong_password: 'كلمة المرور غير صحيحة.',
+        portal_active_session: 'جلسة نشطة — آيت ملول',
+        owner_fleet_mgmt: 'إدارة السيارات والأسعار والصور',
+        owner_add_car: 'إضافة سيارة جديدة',
+        ph_car_name_fr: 'الاسم بالفرنسية (مثال: Peugeot 208)',
+        ph_car_name_ar: 'الاسم بالعربية (مثال: بيجو 208)',
+        ph_car_price: 'الثمن / اليوم (DH)',
+        lbl_opt_7d: 'ثمن الأسبوع (اختياري)',
+        lbl_opt_month: 'ثمن الشهر (اختياري)',
+        ph_opt_price: 'فارغ = لا يظهر',
+        lbl_quick_gear: 'الناقل:',
+        lbl_quick_fuel: 'الوقود:',
+        opt_auto: 'أوتوماتيك',
+        opt_manual: 'مانيويل',
+        opt_diesel: 'ديزل',
+        opt_essence: 'إيسونس',
+        ph_car_meta_fr: 'مواصفات (FR) مثال: Automatique • Essence',
+        ph_car_meta_ar: 'معلومات (AR) مثال: أوتوماتيك • إيسونس',
+        ph_car_img_url: 'رابط الصورة (URL)',
+        btn_add_car: 'إضافة السيارة',
+        btn_save_car: 'حفظ التعديل',
+        btn_delete_car: 'حذف',
+        lbl_price_day: 'الثمن / اليوم (DH)',
+        lbl_photo_url: 'رابط الصورة (URL)',
+        lbl_upload_photo: 'اختيار صورة',
+        car_saved: 'تم حفظ التعديلات.',
+        sync_ready: 'المزامنة العامة مفعّلة لتظهر التعديلات لكل الزوار.',
+        sync_missing_token: 'أضف GITHUB_TOKEN في الكود ليظهر التعديل تلقائياً لجميع الزوار.',
+        lbl_new_password: 'تغيير كلمة المرور',
+        ph_new_password: 'كلمة المرور الجديدة',
+        btn_update_pw: 'تحديث',
+        pw_updated: 'تم تحديث كلمة المرور بنجاح.',
+        btn_logout: 'تسجيل الخروج',
+        lbl_duration: 'المدة',
+        lbl_tariff_mode: 'طريقة الحساب',
+        lbl_total: 'المجموع التقديري',
+        lbl_full_name: 'الاسم الكامل',
+        lbl_phone: 'رقم الهاتف',
+        btn_cancel: 'إلغاء',
+        btn_confirm: 'تأكيد الطلب',
+        booking_confirmed: 'تم تسجيل الطلب بنجاح في آيت ملول.',
+        send_on_whatsapp: `إرسال عبر واتساب (${WHATSAPP_DISPLAY})`,
+        header_wa_msg: 'مرحباً VICAR، أرغب في كراء سيارة في آيت ملول.'
+      }
+    };
+
+    const SPEC_TOKENS = {
+      auto: { fr: 'Automatique', ar: 'أوتوماتيك' },
+      manual: { fr: 'Manuelle', ar: 'مانيويل' },
+      diesel: { fr: 'Diesel', ar: 'ديزل' },
+      essence: { fr: 'Essence', ar: 'إيسونس' }
+    };
+
+    function toggleSpecInText(currentText, token) {
+      const parts = (currentText || '')
+        .split('•')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const gearGroup = [SPEC_TOKENS.auto.fr, SPEC_TOKENS.auto.ar, SPEC_TOKENS.manual.fr, SPEC_TOKENS.manual.ar];
+      const fuelGroup = [SPEC_TOKENS.diesel.fr, SPEC_TOKENS.diesel.ar, SPEC_TOKENS.essence.fr, SPEC_TOKENS.essence.ar];
+
+      const isGear = gearGroup.includes(token);
+      const isFuel = fuelGroup.includes(token);
+
+      const filtered = parts.filter((p) => {
+        if (isGear) return !gearGroup.includes(p);
+        if (isFuel) return !fuelGroup.includes(p);
+        return true;
+      });
+
+      filtered.unshift(token);
+      return filtered.join(' • ');
+    }
+
+    function applySpecBar(targetId, kind) {
+      const spec = SPEC_TOKENS[kind];
+      if (!spec) return;
+
+      const frInput = targetId === 'new'
+        ? document.getElementById('newCarMetaFr')
+        : document.getElementById(`editMetaFr-${targetId}`);
+      const arInput = targetId === 'new'
+        ? document.getElementById('newCarMetaAr')
+        : document.getElementById(`editMetaAr-${targetId}`);
+
+      if (frInput) frInput.value = toggleSpecInText(frInput.value, spec.fr);
+      if (arInput) arInput.value = toggleSpecInText(arInput.value, spec.ar);
+    }
+
+    function setNewCarUnavailable(isUnavailable) {
+      const hidden = document.getElementById('newCarUnavailable');
+      const availBtn = document.getElementById('newAvailBtn');
+      const unavailBtn = document.getElementById('newUnavailBtn');
+      if (hidden) hidden.value = isUnavailable ? '1' : '0';
+      if (availBtn && unavailBtn) {
+        if (isUnavailable) {
+          availBtn.className = 'px-2.5 py-1 rounded-full border border-chrome-light bg-white text-charcoal-muted text-[11px] font-bold cursor-pointer';
+          unavailBtn.className = 'px-2.5 py-1 rounded-full border border-bordeaux bg-bordeaux text-white text-[11px] font-bold cursor-pointer';
+        } else {
+          availBtn.className = 'px-2.5 py-1 rounded-full border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer';
+          unavailBtn.className = 'px-2.5 py-1 rounded-full border border-chrome-light bg-white text-charcoal-muted text-[11px] font-bold cursor-pointer';
+        }
+      }
+    }
+
+    function stepPriceInput(inputId, delta) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const current = Number(input.value) || 0;
+      input.value = Math.max(1, Math.round(current + delta));
+    }
+
+    function parseOptionalPositive(val) {
+      const n = Number(val);
+      return Number.isFinite(n) && n > 0 ? Math.round(n) : null;
+    }
+
+    function loadFleetState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_FLEET_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_FLEET.map((item) => ({ ...item }));
+    }
+
+    function saveLocalFleetCache() {
+      try {
+        localStorage.setItem(STORAGE_FLEET_KEY, JSON.stringify(fleetCars));
+      } catch (e) {}
+    }
+
+    function encodeUtf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    async function upsertRepoFile(filePath, base64Content, commitMessage) {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${filePath}`;
+      const headers = {
+        'Authorization': `Bearer ${GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha || null;
+      }
+
+      const body = {
+        message: commitMessage,
+        content: base64Content,
+        branch: GITHUB_BRANCH
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        throw new Error(`GitHub API error (${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    async function uploadImageToRepo(carId, dataUrl) {
+      if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl;
+      const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (!match) return dataUrl;
+
+      const mime = match[1];
+      const base64Data = match[2];
+      const ext = mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg';
+      const imgPath = `uploads/${carId}-${Date.now()}.${ext}`;
+
+      await upsertRepoFile(imgPath, base64Data, `Upload image for ${carId}`);
+      return `./${imgPath}`;
+    }
+
+    const pendingAvailabilityMap = {};
+
+    function setCarAvailabilityChoice(carId, isUnavailable) {
+      pendingAvailabilityMap[carId] = Boolean(isUnavailable);
+      const availBtn = document.getElementById(`availBtn-${carId}`);
+      const unavailBtn = document.getElementById(`unavailBtn-${carId}`);
+      if (availBtn && unavailBtn) {
+        if (isUnavailable) {
+          availBtn.className = 'px-2.5 py-1 rounded-full border border-chrome-light bg-white text-charcoal-muted text-[11px] font-bold cursor-pointer';
+          unavailBtn.className = 'px-2.5 py-1 rounded-full border border-bordeaux bg-bordeaux text-white text-[11px] font-bold cursor-pointer';
+        } else {
+          availBtn.className = 'px-2.5 py-1 rounded-full border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold cursor-pointer';
+          unavailBtn.className = 'px-2.5 py-1 rounded-full border border-chrome-light bg-white text-charcoal-muted text-[11px] font-bold cursor-pointer';
+        }
+      }
+      const car = fleetCars.find((c) => c.id === carId);
+      if (car) {
+        car.unavailable = Boolean(isUnavailable);
+        saveFleetState();
+      }
+    }
+
+    async function saveFleetState() {
+      saveLocalFleetCache();
+      renderFleet();
+      if (!GITHUB_TOKEN) return false;
+
+      const jsonBase64 = encodeUtf8ToBase64(JSON.stringify(fleetCars, null, 2));
+      await upsertRepoFile(FLEET_JSON_PATH, jsonBase64, 'Update VICAR fleet data from control panel');
+      return true;
+    }
+
+    async function syncFleetFromPublicRepo() {
+      try {
+        const res = await fetch(`./${FLEET_JSON_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remoteCars = await res.json();
+        if (Array.isArray(remoteCars) && remoteCars.length > 0) {
+          fleetCars = remoteCars;
+          saveLocalFleetCache();
+          renderFleet();
+          if (portalAuthenticated) renderOwnerFleetEditor();
+        }
+      } catch (e) {}
+    }
+
+    let currentLang = 'fr';
+    let currentCategory = 'all';
+    let selectedCar = null;
+    let fleetCars = loadFleetState();
+    let portalPasscode = localStorage.getItem(STORAGE_PW_KEY) || INITIAL_PASSCODE;
+    let portalAuthenticated = false;
+    const bookingsLog = [];
+
+    function buildWhatsAppUrl(text) {
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+    }
+
+    function formatInputDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function initDefaultDates() {
+      const startEl = document.getElementById('startDate');
+      const endEl = document.getElementById('endDate');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const plusThree = new Date(today);
+      plusThree.setDate(today.getDate() + 3);
+
+      startEl.min = formatInputDate(today);
+      startEl.value = formatInputDate(today);
+      endEl.min = formatInputDate(today);
+      endEl.value = formatInputDate(plusThree);
+    }
+
+    function getRentalDays() {
+      const startVal = document.getElementById('startDate').value;
+      const endVal = document.getElementById('endDate').value;
+      if (!startVal || !endVal) return 3;
+
+      const start = new Date(startVal + 'T00:00:00');
+      const end = new Date(endVal + 'T00:00:00');
+      const diffMs = end - start;
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return Math.max(1, diffDays);
+    }
+
+    function calculatePriceForDays(car, days) {
+      const daily = Number(car.pricePerDay) || 0;
+      const weekly = parseOptionalPositive(car.weeklyPrice);
+      const monthly = parseOptionalPositive(car.monthlyPrice);
+      const t = I18N[currentLang];
+
+      if (days >= 30 && monthly) {
+        const months = Math.floor(days / 30);
+        const remDays = days % 30;
+        return {
+          total: months * monthly + remDays * daily,
+          modeLabel: `${t.mode_monthly} (${monthly} DH)`
+        };
+      }
+
+      if (days >= 7 && weekly) {
+        const weeks = Math.floor(days / 7);
+        const remDays = days % 7;
+        return {
+          total: weeks * weekly + remDays * daily,
+          modeLabel: `${t.mode_weekly} (${weekly} DH)`
+        };
+      }
+
+      return {
+        total: daily * days,
+        modeLabel: `${t.mode_daily} (${daily} DH)`
+      };
+    }
+
+    function syncDatesAndRecalculate() {
+      const startEl = document.getElementById('startDate');
+      const endEl = document.getElementById('endDate');
+      if (startEl.value && endEl.value && endEl.value < startEl.value) {
+        endEl.value = startEl.value;
+      }
+      if (startEl.value) {
+        endEl.min = startEl.value;
+      }
+
+      const days = getRentalDays();
+      const t = I18N[currentLang];
+      const unitWord = days === 1 ? t.day_label : t.days_label;
+
+      document.getElementById('searchFeedbackText').innerHTML =
+        `${t.feedback_prefix} <strong class="text-charcoal tabular-nums">${days} ${unitWord}</strong>.`;
+
+      renderFleet();
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.classList.toggle('bg-charcoal', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('chrome-pill', !active);
+        btn.classList.toggle('text-charcoal', !active);
+      });
+      renderFleet();
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('carsGrid');
+      const t = I18N[currentLang];
+
+      const filtered = currentCategory === 'all'
+        ? fleetCars
+        : fleetCars.filter((c) => c.cat === currentCategory);
+
+      grid.innerHTML = filtered.map((car) => {
+        const title = currentLang === 'ar' ? car.nameAr : car.nameFr;
+        const meta = currentLang === 'ar' ? car.metaAr : car.metaFr;
+        const weeklyVal = parseOptionalPositive(car.weeklyPrice);
+        const monthlyVal = parseOptionalPositive(car.monthlyPrice);
+
+        const optionalBadges = [];
+        if (weeklyVal) {
+          optionalBadges.push(
+            `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-chrome-surface border border-chrome-light text-[11px] font-semibold text-charcoal-muted">${t.badge_week}: <strong class="text-charcoal ms-1">${weeklyVal} DH</strong></span>`
+          );
+        }
+        if (monthlyVal) {
+          optionalBadges.push(
+            `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-chrome-surface border border-chrome-light text-[11px] font-semibold text-charcoal-muted">${t.badge_month}: <strong class="text-charcoal ms-1">${monthlyVal} DH</strong></span>`
+          );
+        }
+
+        const isUnavailable = Boolean(car.unavailable);
+        const optionalRow = optionalBadges.length > 0
+          ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">${optionalBadges.join('')}</div>`
+          : '';
+
+        const unavailableBadge = isUnavailable
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-bordeaux-soft border border-bordeaux/30 text-[11px] font-extrabold text-bordeaux shrink-0">${t.badge_unavailable}</span>`
+          : '';
+
+        const imgBlock = car.image
+          ? `<div class="mb-3.5 h-36 w-full rounded-xl overflow-hidden bg-chrome-surface border border-chrome-light">
+               <img src="${car.image}" alt="${title}" class="w-full h-full object-cover ${isUnavailable ? 'opacity-70' : ''}" />
+             </div>`
+          : '';
+
+        const actionBtn = isUnavailable
+          ? `<button
+                type="button"
+                disabled
+                class="px-3.5 py-2.5 rounded-xl bg-chrome-surface border border-chrome-light text-charcoal-muted text-xs font-bold cursor-not-allowed shrink-0"
+              >
+                ${t.badge_unavailable}
+              </button>`
+          : `<button
+                type="button"
+                onclick="openBookingModal('${car.id}')"
+                class="charcoal-btn text-white text-xs font-bold rounded-xl px-4 py-2.5 cursor-pointer shrink-0"
+              >
+                ${t.btn_book}
+              </button>`;
+
+        return `
+          <article class="rounded-2xl bg-white border ${isUnavailable ? 'border-bordeaux/35' : 'border-chrome-light'} shadow-card hover:shadow-card-hover transition-all p-5 flex flex-col justify-between gap-4">
+            <div>
+              ${imgBlock}
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-charcoal">${title}</h3>
+                ${unavailableBadge}
+              </div>
+              <p class="text-xs text-charcoal-muted mt-1">${meta}</p>
+            </div>
+
+            <div class="pt-3 border-t border-chrome-light flex items-end justify-between gap-3 tabular-nums">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-charcoal leading-tight">
+                  ${car.pricePerDay} DH <span class="text-xs font-bold text-charcoal-muted">${t.per_day}</span>
+                </div>
+                ${optionalRow}
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleSearchSubmit(event) {
+      event.preventDefault();
+      syncDatesAndRecalculate();
+      document.getElementById('fleet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollOffers(direction) {
+      const track = document.getElementById('offersTrack');
+      track.scrollBy({ left: direction * 320, behavior: 'smooth' });
+    }
+
+    function openBookingModal(carId) {
+      const car = fleetCars.find((c) => c.id === carId);
+      if (!car) return;
+      selectedCar = car;
+
+      const days = getRentalDays();
+      const calc = calculatePriceForDays(car, days);
+      const t = I18N[currentLang];
+      const locSelect = document.getElementById('pickupLocation');
+      const locLabel = locSelect.options[locSelect.selectedIndex]?.text || locSelect.value;
+
+      document.getElementById('bookingModalCarName').textContent =
+        currentLang === 'ar' ? car.nameAr : car.nameFr;
+      document.getElementById('summaryLocation').textContent = `${locLabel} — ${t.info_loc_val}`;
+      document.getElementById('summaryDays').textContent = `${days} ${days === 1 ? t.day_label : t.days_label}`;
+      document.getElementById('summaryTariffMode').textContent = calc.modeLabel;
+      document.getElementById('summaryTotal').textContent = `${calc.total} DH`;
+      document.getElementById('bookingSuccessMsg').classList.add('hidden');
+      document.getElementById('bookingModal').classList.remove('hidden');
+      document.getElementById('bookingModal').classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBookingConfirm(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const days = getRentalDays();
+      const calc = calculatePriceForDays(selectedCar, days);
+      const locSelect = document.getElementById('pickupLocation');
+      const locLabel = locSelect.options[locSelect.selectedIndex]?.text || locSelect.value;
+      const t = I18N[currentLang];
+
+      bookingsLog.push({
+        car: selectedCar.nameFr,
+        client: name,
+        phone,
+        days,
+        total: calc.total,
+        city: 'Aït Melloul'
+      });
+
+      const waText = currentLang === 'ar'
+        ? `طلب حجز VICAR (${t.info_loc_val}):
+السيارة: ${selectedCar.nameAr}
+المدة: ${days} ${days === 1 ? t.day_label : t.days_label}
+مكان الاستلام: ${locLabel}
+المجموع: ${calc.total} DH
+الاسم: ${name}
+الهاتف: ${phone}`
+        : `Demande VICAR (${t.info_loc_val}):
+Véhicule: ${selectedCar.nameFr}
+Durée: ${days} ${days === 1 ? t.day_label : t.days_label}
+Lieu: ${locLabel}
+Total: ${calc.total} DH
+Nom: ${name}
+Tél: ${phone}`;
+
+      document.getElementById('bookingSuccessText').textContent = t.booking_confirmed;
+      const waLink = document.getElementById('bookingWhatsappDirectLink');
+      waLink.href = buildWhatsAppUrl(waText);
+      waLink.textContent = t.send_on_whatsapp;
+      document.getElementById('bookingSuccessMsg').classList.remove('hidden');
+      document.getElementById('bookingConfirmForm').reset();
+    }
+
+    function openPortalModal() {
+      document.getElementById('portalErrorMsg').classList.add('hidden');
+      document.getElementById('pwUpdatedMsg').classList.add('hidden');
+      document.getElementById('portalPassword').value = '';
+      updatePortalView();
+      const modal = document.getElementById('portalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePortalModal() {
+      const modal = document.getElementById('portalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderOwnerFleetEditor() {
+      const container = document.getElementById('ownerFleetList');
+      if (!container) return;
+      const t = I18N[currentLang];
+
+      container.innerHTML = fleetCars.map((car) => {
+        const displayName = currentLang === 'ar' ? car.nameAr : car.nameFr;
+        return `
+          <div class="rounded-xl bg-chrome-surface p-3.5 border border-chrome-light space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-xs sm:text-sm font-extrabold text-charcoal">${displayName}</strong>
+              <div class="flex items-center gap-2">
+                <select
+                  id="editCat-${car.id}"
+                  onchange="handleCarCategoryChange('${car.id}', this.value)"
+                  class="rounded-lg bg-white border border-chrome-light px-2.5 py-1 text-[11px] font-bold text-charcoal focus:border-bordeaux focus:outline-none cursor-pointer"
+                >
+                  <option value="economique" ${car.cat === 'economique' ? 'selected' : ''}>${t.cat_eco}</option>
+                  <option value="suv" ${car.cat === 'suv' ? 'selected' : ''}>${t.cat_suv}</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="handleDeleteCar('${car.id}')"
+                  class="px-2.5 py-1 rounded-lg border border-bordeaux/30 bg-white text-bordeaux text-[11px] font-bold hover:bg-bordeaux-soft cursor-pointer"
+                >
+                  ${t.btn_delete_car}
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">${t.lbl_price_day}</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="stepPriceInput('editPrice-${car.id}', -10)" class="px-2 py-1.5 rounded-lg border border-chrome-light bg-white hover:bg-chrome-surface text-xs font-extrabold cursor-pointer">-10</button>
+                  <input
+                    id="editPrice-${car.id}"
+                    type="number"
+                    min="1"
+                    value="${car.pricePerDay}"
+                    class="w-full rounded-lg bg-white border border-chrome-light px-2.5 py-1.5 text-xs font-bold tabular-nums focus:border-bordeaux focus:outline-none"
+                  />
+                  <button type="button" onclick="stepPriceInput('editPrice-${car.id}', 10)" class="px-2 py-1.5 rounded-lg border border-chrome-light bg-white hover:bg-chrome-surface text-xs font-extrabold cursor-pointer">+10</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">${t.lbl_photo_url}</label>
+                <input
+                  id="editImg-${car.id}"
+                  type="text"
+                  value="${car.image && car.image.startsWith('data:') ? '' : (car.image || '')}"
+                  placeholder="https://..."
+                  class="w-full rounded-lg bg-white border border-chrome-light px-2.5 py-1.5 text-xs focus:border-bordeaux focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Optional Weekly & Monthly Prices -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg bg-white p-2.5 border border-chrome-light">
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">${t.lbl_opt_7d}</label>
+                <input
+                  id="editWeekly-${car.id}"
+                  type="number"
+                  min="1"
+                  value="${car.weeklyPrice || ''}"
+                  placeholder="${t.ph_opt_price}"
+                  class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs tabular-nums focus:border-bordeaux focus:outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">${t.lbl_opt_month}</label>
+                <input
+                  id="editMonthly-${car.id}"
+                  type="number"
+                  min="1"
+                  value="${car.monthlyPrice || ''}"
+                  placeholder="${t.ph_opt_price}"
+                  class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs tabular-nums focus:border-bordeaux focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Availability Buttons + Quick Choice Bars + Editable Specs -->
+            <div class="rounded-lg bg-white p-2.5 border border-chrome-light space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold text-charcoal-muted">${t.lbl_availability}</span>
+                <button
+                  type="button"
+                  id="availBtn-${car.id}"
+                  onclick="setCarAvailabilityChoice('${car.id}', false)"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${!car.unavailable ? 'border border-emerald-600 bg-emerald-600 text-white' : 'border border-chrome-light bg-white text-charcoal-muted'}"
+                >${t.opt_available}</button>
+                <button
+                  type="button"
+                  id="unavailBtn-${car.id}"
+                  onclick="setCarAvailabilityChoice('${car.id}', true)"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${car.unavailable ? 'border border-bordeaux bg-bordeaux text-white' : 'border border-chrome-light bg-white text-charcoal-muted'}"
+                >${t.opt_unavailable}</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[11px] font-bold text-charcoal-muted">${t.lbl_quick_gear}</span>
+                <button type="button" onclick="applySpecBar('${car.id}', 'auto')" class="px-2 py-0.5 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer">${t.opt_auto}</button>
+                <button type="button" onclick="applySpecBar('${car.id}', 'manual')" class="px-2 py-0.5 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer">${t.opt_manual}</button>
+                <span class="text-[11px] font-bold text-charcoal-muted ms-1">${t.lbl_quick_fuel}</span>
+                <button type="button" onclick="applySpecBar('${car.id}', 'diesel')" class="px-2 py-0.5 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer">${t.opt_diesel}</button>
+                <button type="button" onclick="applySpecBar('${car.id}', 'essence')" class="px-2 py-0.5 rounded-full border border-chrome-light bg-chrome-surface hover:border-bordeaux text-[11px] font-bold cursor-pointer">${t.opt_essence}</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  id="editMetaFr-${car.id}"
+                  type="text"
+                  value="${car.metaFr || ''}"
+                  class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs focus:border-bordeaux focus:outline-none"
+                />
+                <input
+                  id="editMetaAr-${car.id}"
+                  type="text"
+                  value="${car.metaAr || ''}"
+                  class="w-full rounded-lg bg-chrome-surface border border-chrome-light px-2.5 py-1.5 text-xs focus:border-bordeaux focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-charcoal-muted cursor-pointer">
+                <span>${t.lbl_upload_photo}:</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onchange="handleCarFileUpload('${car.id}', event)"
+                  class="text-[11px] max-w-[170px]"
+                />
+              </label>
+              <button
+                type="button"
+                onclick="handleSaveCar('${car.id}')"
+                class="charcoal-btn px-3.5 py-1.5 rounded-lg text-white text-xs font-bold cursor-pointer"
+              >
+                ${t.btn_save_car}
+              </button>
+            </div>
+            <p id="carStatus-${car.id}" class="hidden text-[11px] font-bold text-emerald-700"></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function handleCarCategoryChange(carId, nextCat) {
+      const car = fleetCars.find((c) => c.id === carId);
+      if (!car) return;
+      if (nextCat !== 'economique' && nextCat !== 'suv') return;
+      car.cat = nextCat;
+      saveLocalFleetCache();
+      renderFleet();
+      const statusEl = document.getElementById(`carStatus-${carId}`);
+      if (statusEl) {
+        statusEl.textContent = I18N[currentLang].car_saved;
+        statusEl.classList.remove('hidden');
+      }
+      await saveFleetState();
+    }
+
+    async function handleSaveCar(carId) {
+      const car = fleetCars.find((c) => c.id === carId);
+      if (!car) return;
+      const priceInput = document.getElementById(`editPrice-${carId}`);
+      const weeklyInput = document.getElementById(`editWeekly-${carId}`);
+      const monthlyInput = document.getElementById(`editMonthly-${carId}`);
+      const imgInput = document.getElementById(`editImg-${carId}`);
+      const metaFrInput = document.getElementById(`editMetaFr-${carId}`);
+      const metaArInput = document.getElementById(`editMetaAr-${carId}`);
+      const statusEl = document.getElementById(`carStatus-${carId}`);
+
+      const catInput = document.getElementById(`editCat-${carId}`);
+      if (catInput && (catInput.value === 'economique' || catInput.value === 'suv')) {
+        car.cat = catInput.value;
+      }
+
+      const nextPrice = Number(priceInput.value);
+      if (Number.isFinite(nextPrice) && nextPrice > 0) {
+        car.pricePerDay = Math.round(nextPrice);
+      }
+      car.weeklyPrice = weeklyInput ? parseOptionalPositive(weeklyInput.value) : null;
+      car.monthlyPrice = monthlyInput ? parseOptionalPositive(monthlyInput.value) : null;
+      if (Object.prototype.hasOwnProperty.call(pendingAvailabilityMap, carId)) {
+        car.unavailable = Boolean(pendingAvailabilityMap[carId]);
+      }
+
+      const nextImgUrl = imgInput.value.trim();
+      if (nextImgUrl) {
+        car.image = nextImgUrl;
+      } else if (GITHUB_TOKEN && car.image && car.image.startsWith('data:')) {
+        car.image = await uploadImageToRepo(car.id, car.image);
+      }
+      if (metaFrInput) car.metaFr = metaFrInput.value.trim();
+      if (metaArInput) car.metaAr = metaArInput.value.trim();
+
+      saveLocalFleetCache();
+      renderFleet();
+      if (statusEl) {
+        statusEl.textContent = I18N[currentLang].car_saved;
+        statusEl.classList.remove('hidden');
+      }
+      await saveFleetState();
+    }
+
+    async function handleCarFileUpload(carId, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const car = fleetCars.find((c) => c.id === carId);
+        if (!car) return;
+        const dataUrl = String(reader.result || '');
+        car.image = dataUrl;
+        saveLocalFleetCache();
+        renderFleet();
+        const statusEl = document.getElementById(`carStatus-${carId}`);
+        if (statusEl) {
+          statusEl.textContent = I18N[currentLang].car_saved;
+          statusEl.classList.remove('hidden');
+        }
+        if (GITHUB_TOKEN) {
+          car.image = await uploadImageToRepo(car.id, dataUrl);
+          await saveFleetState();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleDeleteCar(carId) {
+      fleetCars = fleetCars.filter((c) => c.id !== carId);
+      saveLocalFleetCache();
+      renderFleet();
+      renderOwnerFleetEditor();
+      await saveFleetState();
+    }
+
+    function handleAddCar(event) {
+      event.preventDefault();
+      const nameFr = document.getElementById('newCarNameFr').value.trim();
+      const nameAr = document.getElementById('newCarNameAr').value.trim();
+      const cat = document.getElementById('newCarCat').value;
+      const price = Math.max(1, Math.round(Number(document.getElementById('newCarPrice').value) || 250));
+      const weeklyPrice = parseOptionalPositive(document.getElementById('newCarWeeklyPrice')?.value);
+      const monthlyPrice = parseOptionalPositive(document.getElementById('newCarMonthlyPrice')?.value);
+      const isUnavailableNew = document.getElementById('newCarUnavailable')?.value === '1';
+      const metaFr = document.getElementById('newCarMetaFr').value.trim() || 'Essence • Manuelle';
+      const metaAr = document.getElementById('newCarMetaAr').value.trim() || 'إيسونس • مانيويل';
+      const urlVal = document.getElementById('newCarImageUrl').value.trim();
+      const fileInput = document.getElementById('newCarImageFile');
+      const file = fileInput.files && fileInput.files[0];
+
+      const createItem = async (imgData) => {
+        const id = `${nameFr.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
+        const newItem = {
+          id,
+          cat,
+          nameFr: nameFr || nameAr,
+          nameAr: nameAr || nameFr,
+          metaFr,
+          metaAr,
+          pricePerDay: price,
+          weeklyPrice,
+          monthlyPrice,
+          unavailable: isUnavailableNew,
+          image: imgData || ''
+        };
+        fleetCars.push(newItem);
+        saveLocalFleetCache();
+        renderFleet();
+        renderOwnerFleetEditor();
+        document.getElementById('addCarForm').reset();
+        document.getElementById('newCarPrice').value = '250';
+        setNewCarUnavailable(false);
+
+        if (GITHUB_TOKEN && imgData && imgData.startsWith('data:')) {
+          newItem.image = await uploadImageToRepo(id, imgData);
+        }
+        await saveFleetState();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => createItem(String(reader.result || ''));
+        reader.readAsDataURL(file);
+      } else {
+        createItem(urlVal);
+      }
+    }
+
+    function updatePortalView() {
+      const loginForm = document.getElementById('portalLoginForm');
+      const dashView = document.getElementById('portalDashboardView');
+      const card = document.getElementById('portalCard');
+      const syncBanner = document.getElementById('globalSyncBanner');
+
+      if (portalAuthenticated) {
+        loginForm.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        card.classList.remove('max-w-md');
+        card.classList.add('max-w-2xl');
+        document.getElementById('portalBookingsCount').textContent =
+          currentLang === 'ar'
+            ? `عدد الطلبات المسجلة: ${bookingsLog.length}`
+            : `Demandes enregistrées : ${bookingsLog.length}`;
+        if (syncBanner) {
+          syncBanner.textContent = GITHUB_TOKEN
+            ? I18N[currentLang].sync_ready
+            : I18N[currentLang].sync_missing_token;
+        }
+        renderOwnerFleetEditor();
+      } else {
+        loginForm.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        card.classList.remove('max-w-2xl');
+        card.classList.add('max-w-md');
+      }
+    }
+
+    function handlePortalLogin(event) {
+      event.preventDefault();
+      const inputPw = document.getElementById('portalPassword').value;
+      const errEl = document.getElementById('portalErrorMsg');
+      if (inputPw === portalPasscode) {
+        portalAuthenticated = true;
+        errEl.classList.add('hidden');
+        updatePortalView();
+      } else {
+        errEl.textContent = I18N[currentLang].wrong_password;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handlePasswordChange(event) {
+      event.preventDefault();
+      const nextPw = document.getElementById('newPortalPassword').value;
+      if (!nextPw) return;
+      portalPasscode = nextPw;
+      localStorage.setItem(STORAGE_PW_KEY, nextPw);
+      document.getElementById('newPortalPassword').value = '';
+      const updatedEl = document.getElementById('pwUpdatedMsg');
+      updatedEl.textContent = I18N[currentLang].pw_updated;
+      updatedEl.classList.remove('hidden');
+    }
+
+    function handlePortalLogout() {
+      portalAuthenticated = false;
+      updatePortalView();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const btnFr = document.getElementById('btnLangFr');
+      const btnAr = document.getElementById('btnLangAr');
+      btnFr.className = `px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${!isAr ? 'bg-charcoal text-white shadow-xs' : 'text-charcoal-muted hover:text-charcoal'}`;
+      btnAr.className = `px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${isAr ? 'bg-charcoal text-white shadow-xs' : 'text-charcoal-muted hover:text-charcoal'}`;
+
+      const t = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) el.setAttribute('placeholder', t[key]);
+      });
+
+      document.getElementById('headerWhatsappBtn').href = buildWhatsAppUrl(t.header_wa_msg);
+      document.getElementById('heroTitle').textContent = t.hero_title;
+      document.getElementById('heroSubtitle').textContent = t.hero_subtitle;
+      document.getElementById('infoLocationValue').textContent = t.info_loc_val;
+      document.getElementById('footerLocationText').textContent = t.info_loc_val;
+      document.getElementById('footerCopy').textContent = `ROULE MOINS CHER AVEC VICAR — ${t.info_loc_val}`;
+
+      syncDatesAndRecalculate();
+      updatePortalView();
+    }
+
+    initDefaultDates();
+    setLanguage('fr');
+    syncFleetFromPublicRepo();
+  </script>
+</body>
+</html>
