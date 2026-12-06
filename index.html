@@ -1424,6 +1424,7 @@ Tél: ${phone}`;
       document.getElementById('bookingSuccessText').textContent = t.booking_confirmed;
       const waLink = document.getElementById('bookingWhatsappDirectLink');
       waLink.href = buildWhatsAppUrl(waText);
+      window.location.href = buildWhatsAppUrl(waText);
       waLink.textContent = t.send_on_whatsapp;
       document.getElementById('bookingSuccessMsg').classList.remove('hidden');
       document.getElementById('bookingConfirmForm').reset();
