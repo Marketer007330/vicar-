@@ -1753,36 +1753,46 @@ Tél: ${phone}`;
       }
     }
 
-    function handlePortalLogin(event) {
-      event.preventDefault();
-      const inputPw = document.getElementById('portalPassword').value;
-      const errEl = document.getElementById('portalErrorMsg');
-      if (inputPw === portalPasscode) {
-        portalAuthenticated = true;
-        errEl.classList.add('hidden');
-        updatePortalView();
-      } else {
-        errEl.textContent = I18N[currentLang].wrong_password;
-        errEl.classList.remove('hidden');
-      }
-    }
+    const OWNER_EMAIL = "owner@vicar.com";
 
-    function handlePasswordChange(event) {
-      event.preventDefault();
-      const nextPw = document.getElementById('newPortalPassword').value;
-      if (!nextPw) return;
-      portalPasscode = nextPw;
-      localStorage.setItem(STORAGE_PW_KEY, nextPw);
-      document.getElementById('newPortalPassword').value = '';
-      const updatedEl = document.getElementById('pwUpdatedMsg');
-      updatedEl.textContent = I18N[currentLang].pw_updated;
-      updatedEl.classList.remove('hidden');
-    }
+async function handlePortalLogin(event) {
+  event.preventDefault();
+  const inputPw = document.getElementById('portalPassword').value;
+  const errEl = document.getElementById('portalErrorMsg');
+  const { error } = await sbClient.auth.signInWithPassword({
+    email: OWNER_EMAIL,
+    password: inputPw
+  });
+  if (!error) {
+    portalAuthenticated = true;
+    errEl.classList.add('hidden');
+    updatePortalView();
+  } else {
+    errEl.textContent = I18N[currentLang].wrong_password;
+    errEl.classList.remove('hidden');
+  }
+}
 
-    function handlePortalLogout() {
-      portalAuthenticated = false;
-      updatePortalView();
-    }
+async function handlePasswordChange(event) {
+  event.preventDefault();
+  const nextPw = document.getElementById('newPortalPassword').value;
+  if (!nextPw) return;
+  const { error } = await sbClient.auth.updateUser({ password: nextPw });
+  const updatedEl = document.getElementById('pwUpdatedMsg');
+  if (error) {
+    updatedEl.textContent = error.message;
+  } else {
+    document.getElementById('newPortalPassword').value = '';
+    updatedEl.textContent = I18N[currentLang].pw_updated;
+  }
+  updatedEl.classList.remove('hidden');
+}
+
+async function handlePortalLogout() {
+  await sbClient.auth.signOut();
+  portalAuthenticated = false;
+  updatePortalView();
+}
 
     function setLanguage(lang) {
       currentLang = lang;
