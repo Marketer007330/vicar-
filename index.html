@@ -1835,6 +1835,48 @@ async function handlePortalLogout() {
  <script>
   syncFleetFromSupabase();
 </script>
+<script>
+(function () {
+  var MAPS_URL = "https://maps.app.goo.gl/WwNCLtbzj9dD745S6";
+  function build() {
+    var a = document.createElement("a");
+    a.href = MAPS_URL;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = "Localisation";
+    a.setAttribute("aria-label", "Localisation");
+    a.id = "maps-btn";
+    a.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);flex-shrink:0;";
+    var img = document.createElement("img");
+    img.src = "maps-icon.png";
+    img.alt = "Google Maps";
+    img.style.cssText = "width:24px;height:24px;";
+    a.appendChild(img);
+    return a;
+  }
+  function place() {
+    if (document.getElementById("maps-btn")) return true;
+    var wa = document.querySelector('a[href*="wa.me"], a[href*="whatsapp"]');
+    if (wa && wa.parentNode) { wa.parentNode.insertBefore(build(), wa); return true; }
+    return false;
+  }
+  function init() {
+    if (place()) return;
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (place()) { clearInterval(t); }
+      else if (tries > 20) {
+        clearInterval(t);
+        var b = build();
+        b.style.position = "fixed"; b.style.top = "80px"; b.style.right = "12px"; b.style.zIndex = "9999";
+        document.body.appendChild(b);
+      }
+    }, 250);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 </body>
 </html>
    
